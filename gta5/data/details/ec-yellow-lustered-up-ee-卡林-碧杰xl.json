@@ -1,0 +1,127 @@
+{
+  "id": "ec-yellow-lustered-up-ee-卡林-碧杰xl",
+  "name": "EC Yellow/Lustered/UP/EE 卡林 碧杰XL",
+  "category": "主线：节外生枝",
+  "difficulty": "★★★☆☆",
+  "description": "知名老麦躲藏款碧杰XL",
+  "bilibiliVideo": "https://www.bilibili.com/video/BV1Jp4y1m76f",
+  "routeImage": "",
+  "update_date": "2026-07-19",
+  "variants": [
+    {
+      "name": "麦躲藏款",
+      "image": "ec-yellow-lustered-up-ee-卡林-碧杰xl.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "磨损出租车黄",
+          "isRare": true
+        },
+        {
+          "label": "副色调",
+          "value": "磨损出租车黄",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "工业绿 / 工业浅棕",
+          "isRare": true
+        }
+      ],
+      "properties": {
+        "获取难度": "★★★☆☆",
+        "收藏价值": "★★★★★"
+      },
+      "accessory": "后座红毯、特殊车牌57EIG117",
+      "explosion_data": [
+        850565707,
+        "碧杰µXL (EC Yellow/Lustered/UP/EE)",
+        {
+          "priColor": 126,
+          "secColor": 126,
+          "pearlColor": 110,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 3,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "57EIG117",
+          "mods": {
+            "22": 0
+          },
+          "extras": {
+            "5": 0,
+            "10": 0,
+            "11": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "普通款",
+      "image": "ec-yellow-lustered-up-卡林-碧杰xl.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "磨损出租车黄",
+          "isRare": true
+        },
+        {
+          "label": "副色调",
+          "value": "磨损出租车黄",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "工业绿 / 工业浅棕",
+          "isRare": true
+        }
+      ],
+      "properties": {
+        "获取难度": "★☆☆☆☆",
+        "收藏价值": "★★★★☆"
+      },
+      "accessory": "特殊车牌57EIG117",
+      "explosion_data": [
+        850565707,
+        "碧杰µXL (EC Yellow/Lustered/UP)",
+        {
+          "priColor": 126,
+          "secColor": 126,
+          "pearlColor": 105,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 3,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "57EIG117",
+          "mods": {
+            "22": 0
+          },
+          "extras": {
+            "5": 1,
+            "10": 0,
+            "11": 1
+          }
+        }
+      ]
+    }
+  ],
+  "methods": []
+}

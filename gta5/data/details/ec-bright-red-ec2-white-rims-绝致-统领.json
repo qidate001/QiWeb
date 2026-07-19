@@ -2,7 +2,7 @@
   "id": "ec-bright-red-ec2-white-rims-绝致-统领",
   "name": "EC Bright Red/EC2 White Rims 绝致 统领",
   "category": "主线：节外生枝",
-  "difficulty": "★★☆☆☆",
+  "difficulty": "★☆☆☆☆",
   "description": "非常值得收藏的三色同色隐藏",
   "bilibiliVideo": "https://www.bilibili.com/video/BV1TLYgeJE7N",
   "routeImage": "",
@@ -10,7 +10,7 @@
   "variants": [
     {
       "name": "默认款",
-      "image": "",
+      "image": "ec-bright-red-ec2-white-rims-绝致-统领.png",
       "specs": [
         {
           "label": "主色调",
