@@ -64,15 +64,5 @@
       ]
     }
   ],
-  "methods": [
-    {
-      "title": "获取方法",
-      "number": 1,
-      "details": {},
-      "intro": "undefined",
-      "description": "具体操作请参考上方B站视频。",
-      "noteLink": "undefined",
-      "noteText": "undefined"
-    }
-  ]
+  "methods": []
 }

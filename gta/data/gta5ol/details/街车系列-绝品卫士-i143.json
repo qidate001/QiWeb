@@ -1,0 +1,68 @@
+{
+  "id": "街车系列-绝品卫士-i143",
+  "name": "街车系列 绝品卫士",
+  "category": "街车系列",
+  "difficulty": "★☆☆☆☆",
+  "description": "大街上经常能看见的",
+  "bilibiliVideo": "",
+  "routeImage": "",
+  "update_date": "2026-07-30",
+  "variants": [
+    {
+      "name": "默认款",
+      "image": "街车_绝品卫士_白红.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "冰雪白",
+          "isRare": false
+        },
+        {
+          "label": "副色调",
+          "value": "工业石榴红",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "无",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "获取难度": "★☆☆☆☆",
+        "收藏价值": "★★☆☆☆"
+      },
+      "explosion_data": [
+        873639469,
+        "卫士 红白款",
+        {
+          "priColor": 111,
+          "secColor": 45,
+          "pearlColor": 0,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 0,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "46XMQ575",
+          "mods": {
+            "22": 0
+          },
+          "extras": {
+            "1": 0,
+            "11": 1
+          }
+        }
+      ]
+    }
+  ],
+  "methods": []
+}
