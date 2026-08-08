@@ -14,12 +14,12 @@
       "specs": [
         {
           "label": "主色调",
-          "value": "金属黑",
+          "value": "黑色",
           "isRare": false
         },
         {
           "label": "副色调",
-          "value": "金属黑",
+          "value": "黑色",
           "isRare": true
         },
         {
@@ -29,7 +29,7 @@
         },
         {
           "label": "珠光",
-          "value": "金属黑",
+          "value": "黑色",
           "isRare": false
         }
       ],
