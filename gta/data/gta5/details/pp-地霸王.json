@@ -1,0 +1,69 @@
+{
+  "id": "pp-地霸王",
+  "name": "PP 地霸王",
+  "category": "主线：军用装备",
+  "difficulty": "★☆☆☆☆",
+  "description": "获取麻烦，价值不大，不推荐",
+  "bilibiliVideo": "https://www.bilibili.com/video/BV1rE4m1R7Vf",
+  "routeImage": "",
+  "update_date": "2026-08-09",
+  "variants": [
+    {
+      "name": "默认款",
+      "image": "pp-地藏王.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "磨损白",
+          "isRare": true
+        },
+        {
+          "label": "副色调",
+          "value": "黑色",
+          "isRare": false
+        },
+        {
+          "label": "轮胎色",
+          "value": "Default Alloy",
+          "isRare": false
+        },
+        {
+          "label": "珠光",
+          "value": "磨损白",
+          "isRare": true
+        }
+      ],
+      "properties": {
+        "获取难度": "★★★☆☆",
+        "收藏价值": "★☆☆☆☆"
+      },
+      "accessory": "防爆胎",
+      "explosion_data": [
+        3471458123,
+        "地霸王 (pp)",
+        {
+          "priColor": 132,
+          "secColor": 0,
+          "pearlColor": 132,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 0,
+          "lowGripTyres": 0,
+          "plateIndex": 4,
+          "plate": "01LNR188",
+          "mods": {},
+          "extras": {}
+        }
+      ]
+    }
+  ],
+  "methods": []
+}
