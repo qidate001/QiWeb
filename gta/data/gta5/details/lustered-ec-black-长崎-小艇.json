@@ -1,9 +1,9 @@
 {
   "id": "lustered-ec-black-长崎-小艇",
   "name": "Lustered/EC Black 长崎 小艇",
-  "category": "零散系列",
-  "difficulty": "★★☆☆☆",
-  "description": "请填写描述",
+  "category": "主线：不法勾当",
+  "difficulty": "★★★☆☆",
+  "description": "就停在边上，打断任务即可获得",
   "bilibiliVideo": "https://www.bilibili.com/video/BV17qiMeTEtn",
   "routeImage": "",
   "update_date": "2026-08-09",
@@ -14,27 +14,27 @@
       "specs": [
         {
           "label": "主色调",
-          "value": "",
-          "isRare": false
+          "value": "黑色",
+          "isRare": true
         },
         {
           "label": "副色调",
-          "value": "",
-          "isRare": false
+          "value": "黑色",
+          "isRare": true
         },
         {
           "label": "轮胎色",
-          "value": "",
+          "value": "Default Alloy",
           "isRare": false
         },
         {
           "label": "珠光",
-          "value": "",
-          "isRare": false
+          "value": "黑色",
+          "isRare": true
         }
       ],
       "properties": {
-        "获取难度": "★★★☆☆",
+        "获取难度": "★☆☆☆☆",
         "收藏价值": "★★★☆☆"
       },
       "explosion_data": [
