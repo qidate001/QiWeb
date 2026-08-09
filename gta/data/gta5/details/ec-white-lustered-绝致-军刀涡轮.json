@@ -36,7 +36,37 @@
       "properties": {
         "获取难度": "★★☆☆☆",
         "收藏价值": "★★★★☆"
-      }
+      },
+      "explosion_data": [
+        2609945748,
+        "军刀涡轮 (EC White/Lustered)",
+        {
+          "priColor": 132,
+          "secColor": 132,
+          "pearlColor": 44,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 1,
+          "lowGripTyres": 0,
+          "plateIndex": 3,
+          "plate": "89RBZ872",
+          "mods": {
+            "22": 0
+          },
+          "extras": {
+            "10": 1,
+            "11": 0
+          }
+        }
+      ]
     }
   ],
   "methods": []
