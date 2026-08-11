@@ -1,0 +1,71 @@
+{
+  "id": "排除万难-pp-mtl-车辆运送车",
+  "name": "PP MTL 车辆运送车",
+  "category": "主线：排除万难",
+  "difficulty": "★★☆☆☆",
+  "description": "就那个运送车",
+  "bilibiliVideo": "https://www.bilibili.com/video/BV1P5eGeQEAR",
+  "routeImage": "",
+  "update_date": "2026-08-11",
+  "variants": [
+    {
+      "name": "默认款",
+      "image": "排除万难-pp-mtl-车辆运送车.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "Util Garnet Red",
+          "isRare": true
+        },
+        {
+          "label": "副色调",
+          "value": "暗红色",
+          "isRare": false
+        },
+        {
+          "label": "轮胎色",
+          "value": "Default Alloy",
+          "isRare": false
+        },
+        {
+          "label": "珠光",
+          "value": "糖果红",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "获取难度": "★★★☆☆",
+        "收藏价值": "★★☆☆☆"
+      },
+      "accessory": "防爆胎",
+      "explosion_data": [
+        569305213,
+        "车辆运送车 (PP)",
+        {
+          "priColor": 45,
+          "secColor": 40,
+          "pearlColor": 35,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 0,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "22GOS851",
+          "mods": {},
+          "extras": {
+            "1": 1
+          }
+        }
+      ]
+    }
+  ],
+  "methods": []
+}
