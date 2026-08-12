@@ -36,7 +36,34 @@
       "properties": {
         "获取难度": "★☆☆☆☆",
         "收藏价值": "★★☆☆☆"
-      }
+      },
+      "explosion_data": [
+        330661258,
+        "至尊慧眼敞篷版 (EC2 Red/Lustered)",
+        {
+          "priColor": 27,
+          "secColor": 27,
+          "pearlColor": 3,
+          "wheelColor": 156,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 0,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "20SUF197",
+          "mods": {
+            "22": 0
+          },
+          "extras": {}
+        }
+      ]
     }
   ],
   "methods": []
