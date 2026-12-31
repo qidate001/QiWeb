@@ -251,6 +251,65 @@
             background: white;
         }
 
+        /* ===== 图片拖拽上传 ===== */
+        .image-drop-zone {
+            margin-top: 10px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+            min-height: 64px;
+        }
+
+        .image-drop-zone:hover,
+        .image-drop-zone.drag-over {
+            border-color: #8b5cf6;
+            background: #f5f3ff;
+            color: #5b21b6;
+        }
+
+        .image-drop-zone.uploading {
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .image-drop-preview {
+            width: 96px;
+            height: 60px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            object-fit: cover;
+            flex-shrink: 0;
+            display: none;
+        }
+
+        .image-drop-preview.visible {
+            display: block;
+        }
+
+        .image-drop-text {
+            line-height: 1.5;
+            min-width: 0;
+        }
+
+        .image-drop-text strong {
+            color: #475569;
+        }
+
+        .image-drop-hint {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.72rem;
+            color: #94a3b8;
+        }
+
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -495,6 +554,10 @@
             border-left: 4px solid #ef4444;
         }
 
+        #toast.info {
+            border-left: 4px solid #f59e0b;
+        }
+
         /* ===== 滚动条 ===== */
         ::-webkit-scrollbar {
             width: 5px;
@@ -655,8 +718,16 @@
                     </div>
 
                     <div class="form-group">
-                        <label>路线图文件名 <span class="hint">(放在 data/{version}/images/ 下)</span></label>
+                        <label>路线图文件名 <span class="hint">(支持拖拽上传，原图存到 gta-originals/&lt;版本&gt;/)</span></label>
                         <input type="text" class="form-control" id="vRouteImage" placeholder="路线图.png">
+                        <div class="image-drop-zone" id="routeImageDrop">
+                            <input type="file" class="image-file-input" accept="image/png,image/jpeg" hidden>
+                            <img class="image-drop-preview" alt="">
+                            <div class="image-drop-text">
+                                <strong>🖼️ 拖入 / 点击选择路线图原图</strong>
+                                <span class="image-drop-hint">原图保存到 gta-originals/&lt;版本&gt;/，自动生成 WebP；文件名取上方输入框</span>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- ===== 变体 ===== -->
@@ -693,6 +764,7 @@
                         💡 <strong>直接覆写</strong> 需要先运行 <code
                             style="background:#f1f5f9;padding:2px 8px;border-radius:4px;">node admin-server.js</code>
                         · 每个载具独立保存为 <code>data/{version}/details/{id}.json</code>
+                        · 图片拖拽上传需要本机有 Python + Pillow
                     </p>
                 </form>
             </div>
@@ -942,6 +1014,11 @@
             document.getElementById('vDescription').value = v.description || '';
             document.getElementById('vBilibili').value = v.bilibiliVideo || '';
             document.getElementById('vRouteImage').value = v.routeImage || '';
+            updateImagePreview(
+                document.getElementById('routeImageDrop'),
+                getVersion(),
+                v.routeImage || ''
+            );
             document.getElementById('vDate').value = v.update_date || '';
 
             // 变体
@@ -1065,6 +1142,163 @@
         }
 
         // ================================================================
+        //  图片拖拽上传（原图 → gta-originals/<版本>/，自动生成 WebP）
+        // ================================================================
+        function sanitizeImageBaseName(raw) {
+            let base = String(raw || '').trim();
+            base = base.replace(/\.(png|jpe?g)$/i, '');
+            base = base.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-');
+            base = base.replace(/\s+/g, ' ').replace(/^\.+/, '').replace(/\.+$/, '').trim();
+            if (!base) return '';
+            if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(base)) base = '_' + base;
+            return base.slice(0, 120);
+        }
+
+        function updateImagePreview(zone, version, fileName) {
+            if (!zone) return;
+            const img = zone.querySelector('.image-drop-preview');
+            if (!img) return;
+            if (!fileName) {
+                img.classList.remove('visible');
+                img.removeAttribute('src');
+                return;
+            }
+            img.onload = () => img.classList.add('visible');
+            img.onerror = () => {
+                img.classList.remove('visible');
+                img.removeAttribute('src');
+            };
+            img.src = `/api/image?version=${encodeURIComponent(version)}&name=${encodeURIComponent(fileName)}&t=${Date.now()}`;
+        }
+
+        function setupImageDrop(zone, input, options = {}) {
+            if (!zone || !input) return;
+            const fileInput = zone.querySelector('.image-file-input');
+            const hint = zone.querySelector('.image-drop-hint');
+            const hintText = hint ? hint.textContent : '';
+            const kind = options.kind || 'image';
+
+            const setStatus = (text) => {
+                if (hint) hint.textContent = text;
+            };
+
+            async function uploadImage(file, base) {
+                const version = getVersion();
+                const url = `/api/upload-image?version=${encodeURIComponent(version)}&name=${encodeURIComponent(base)}&kind=${encodeURIComponent(kind)}`;
+                const requestOptions = {
+                    method: 'POST',
+                    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+                    body: file
+                };
+                let res = await fetch(url, requestOptions);
+                let result = {};
+                try { result = await res.json(); } catch (e) { result = {}; }
+
+                if (res.status === 409) {
+                    if (!window.confirm(`gta-originals/${version}/ 下已存在同名原图（${result.existing || base}），要覆盖吗？`)) {
+                        throw new Error('已取消上传');
+                    }
+                    res = await fetch(url + '&overwrite=1', requestOptions);
+                    try { result = await res.json(); } catch (e) { result = {}; }
+                }
+
+                if (!res.ok || !result.success) {
+                    if (result.image) {
+                        input.value = result.image;
+                        isDirty = true;
+                        updateImagePreview(zone, version, result.image);
+                    }
+                    throw new Error(result.message || `上传失败（HTTP ${res.status}）`);
+                }
+                return result;
+            }
+
+            function handleFile(file) {
+                if (!file) return;
+                if (!/^image\/(png|jpeg)$/i.test(file.type) && !/\.(png|jpe?g)$/i.test(file.name)) {
+                    showToast('⚠️ 只支持 PNG / JPG 原图', 'error');
+                    return;
+                }
+                if (file.size > 50 * 1024 * 1024) {
+                    showToast('⚠️ 图片太大，单张不能超过 50MB', 'error');
+                    return;
+                }
+
+                let base = sanitizeImageBaseName(input.value);
+                if (!base) {
+                    const suggested = sanitizeImageBaseName(file.name);
+                    const entered = window.prompt('请输入图片名称（不含扩展名）', suggested);
+                    if (entered === null) return;
+                    base = sanitizeImageBaseName(entered);
+                }
+                if (!base) {
+                    showToast('⚠️ 图片名称不能为空或包含非法字符', 'error');
+                    return;
+                }
+                if (zone.classList.contains('uploading')) return;
+
+                zone.classList.add('uploading');
+                setStatus('⏳ 正在上传并生成 WebP…');
+                uploadImage(file, base).then((result) => {
+                    const version = result.version || getVersion();
+                    input.value = result.image || (base + '.png');
+                    isDirty = true;
+                    updateImagePreview(zone, version, input.value);
+                    setStatus('✅ 已上传：' + input.value);
+                    showToast(`✅ 原图已保存到 ${result.original || ('gta-originals/' + version + '/' + input.value)}，WebP 已生成`, 'success');
+                }).catch((err) => {
+                    setStatus(hintText);
+                    if (err.message !== '已取消上传') {
+                        showToast('❌ ' + (err.message || '图片上传失败'), 'error');
+                    }
+                }).finally(() => {
+                    zone.classList.remove('uploading');
+                    zone.classList.remove('drag-over');
+                });
+            }
+
+            zone.addEventListener('click', () => {
+                if (zone.classList.contains('uploading')) return;
+                if (fileInput) fileInput.click();
+            });
+            zone.tabIndex = 0;
+            zone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (!zone.classList.contains('uploading') && fileInput) fileInput.click();
+                }
+            });
+            if (fileInput) {
+                fileInput.addEventListener('change', () => {
+                    const file = fileInput.files && fileInput.files[0];
+                    fileInput.value = '';
+                    if (file) handleFile(file);
+                });
+            }
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+                zone.classList.add('drag-over');
+            });
+            zone.addEventListener('dragleave', (e) => {
+                if (!e.relatedTarget || !zone.contains(e.relatedTarget)) {
+                    zone.classList.remove('drag-over');
+                }
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zone.classList.remove('drag-over');
+                const files = e.dataTransfer ? e.dataTransfer.files : null;
+                if (!files || !files.length) return;
+                if (files.length > 1) showToast('提示：一次只会上传第一张图片', 'info');
+                handleFile(files[0]);
+            });
+
+            updateImagePreview(zone, getVersion(), input.value);
+        }
+
+        // ================================================================
         //  变体操作
         // ================================================================
         function addVariant(data) {
@@ -1108,8 +1342,16 @@
             div.innerHTML = `
                     <button type="button" class="remove-btn" onclick="this.closest('.card-item').remove()">✕</button>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-                        <input class="form-control" placeholder="变体名称 (如：铬合金款)" value="${variantData.name || ''}">
-                        <input class="form-control" placeholder="图片文件名 (如：迪布达2_1.png)" value="${variantData.image || ''}">
+                        <input class="form-control variant-name-input" placeholder="变体名称 (如：铬合金款)" value="${variantData.name || ''}">
+                        <input class="form-control variant-image-input" placeholder="图片文件名 (如：迪布达2_1.png)" value="${variantData.image || ''}">
+                    </div>
+                    <div class="image-drop-zone">
+                        <input type="file" class="image-file-input" accept="image/png,image/jpeg" hidden>
+                        <img class="image-drop-preview" alt="">
+                        <div class="image-drop-text">
+                            <strong>🖼️ 拖入 / 点击选择变体原图</strong>
+                            <span class="image-drop-hint">原图保存到 gta-originals/&lt;版本&gt;/，自动生成 WebP；文件名取上方输入框</span>
+                        </div>
                     </div>
                     <div class="sub-label">🎨 规格 (Specs)</div>
                     <div class="specs-wrapper">${specsHtml || '<div style="color:#94a3b8;font-size:0.8rem;padding:4px 0;">暂无规格</div>'}</div>
@@ -1120,11 +1362,15 @@
                     <button type="button" class="btn-add" style="font-size:0.7rem; padding:3px 12px; margin:4px 0;" onclick="addProperty(this)">＋ 添加属性</button>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
-                        <input class="form-control" placeholder="配件 (可选)" value="${escapedAccessoryVal}">
-                        <input class="form-control" placeholder="爆炸数据 (可选)" value="${escapedExplosionVal}">
+                        <input class="form-control variant-accessory-input" placeholder="配件 (可选)" value="${escapedAccessoryVal}">
+                        <input class="form-control variant-explosion-input" placeholder="爆炸数据 (可选)" value="${escapedExplosionVal}">
                     </div>
                 `;
             container.appendChild(div);
+            setupImageDrop(
+                div.querySelector('.image-drop-zone'),
+                div.querySelector('.variant-image-input')
+            );
         }
 
         function addSpec(btn) {
@@ -1224,10 +1470,8 @@
             const items = document.querySelectorAll('#variantsContainer .card-item');
             const result = [];
             items.forEach(el => {
-                const inputs = el.querySelectorAll('input');
-                if (inputs.length < 2) return;
-                const name = inputs[0]?.value || '';
-                const image = inputs[1]?.value || '';
+                const name = el.querySelector('.variant-name-input')?.value || '';
+                const image = el.querySelector('.variant-image-input')?.value || '';
                 if (!name) return;
 
                 const specGroups = el.querySelectorAll('.specs-wrapper .spec-group');
@@ -1251,8 +1495,8 @@
                     if (key) properties[key] = pgInputs[1].value || '';
                 });
 
-                const accessory = inputs[inputs.length - 2]?.value || '';
-                const explosionRaw = inputs[inputs.length - 1]?.value || '';
+                const accessory = el.querySelector('.variant-accessory-input')?.value || '';
+                const explosionRaw = el.querySelector('.variant-explosion-input')?.value || '';
                 let explosion_data = null;
                 if (explosionRaw.trim()) {
                     try { explosion_data = JSON.parse(explosionRaw); } catch { explosion_data = explosionRaw; }
@@ -1561,6 +1805,15 @@
             }
         });
 
+        // 防止文件拖到拖拽区外时浏览器直接打开图片（会丢失未保存的编辑）
+        ['dragover', 'drop'].forEach(type => {
+            document.addEventListener(type, (e) => {
+                if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
         // ================================================================
         //  Toast
         // ================================================================
@@ -1592,6 +1845,11 @@
         //  启动
         // ================================================================
         document.addEventListener('DOMContentLoaded', () => {
+            setupImageDrop(
+                document.getElementById('routeImageDrop'),
+                document.getElementById('vRouteImage'),
+                { kind: 'route' }
+            );
             loadFromServer();
         });
     </script>

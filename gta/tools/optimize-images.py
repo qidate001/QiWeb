@@ -22,6 +22,7 @@ JSON 里的文件名不需要修改，前端会自动把 xxx.png 映射到 xxx.w
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -38,6 +39,7 @@ DATA_DIR = os.path.join(ROOT, "data")
 ORIGINALS_DIR = os.path.join(REPO_ROOT, "gta-originals")
 VERSIONS = ("gta5", "gta5ol")
 SOURCE_EXTS = (".png", ".jpg", ".jpeg")
+ROUTE_NAMES: set[str] = set()
 
 FULL_MAX_WIDTH = 1024
 FULL_QUALITY = 80
@@ -48,7 +50,31 @@ THUMB_QUALITY = 75
 
 
 def is_route(name: str) -> bool:
-    return "路线" in name
+    stem = os.path.splitext(name)[0]
+    return "路线" in name or name in ROUTE_NAMES or stem in ROUTE_NAMES
+
+
+def collect_route_names() -> set[str]:
+    """从详情 JSON 的 routeImage 字段识别路线图，避免仅依赖文件名。"""
+    names: set[str] = set()
+    for version in VERSIONS:
+        details_dir = os.path.join(DATA_DIR, version, "details")
+        if not os.path.isdir(details_dir):
+            continue
+        with os.scandir(details_dir) as entries:
+            for entry in entries:
+                if not entry.is_file() or not entry.name.endswith(".json"):
+                    continue
+                try:
+                    with open(entry.path, encoding="utf-8") as f:
+                        data = json.load(f)
+                except (OSError, json.JSONDecodeError):
+                    continue
+                route = data.get("routeImage")
+                if isinstance(route, str) and route:
+                    names.add(route)
+                    names.add(os.path.splitext(route)[0])
+    return names
 
 
 def detect_version(source: str) -> str:
@@ -181,7 +207,20 @@ def main() -> int:
     parser.add_argument(
         "--workers", type=int, default=min(8, os.cpu_count() or 1), help="并发数"
     )
+    parser.add_argument(
+        "--route-name",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="额外把指定图片名当作路线图处理（1920 宽），可重复指定",
+    )
     args = parser.parse_args()
+
+    ROUTE_NAMES.update(collect_route_names())
+    for name in args.route_name:
+        basename = os.path.basename(name)
+        ROUTE_NAMES.add(basename)
+        ROUTE_NAMES.add(os.path.splitext(basename)[0])
 
     sources = collect_sources()
     if not sources:

@@ -30,4 +30,15 @@ python gta/tools/optimize-images.py
 把新原图放进 `gta-originals/<版本>/` 后执行即可，脚本默认跳过已经是最新的文件。
 生成的 `.webp` 需要提交进 git；原图本身不会进入 git。
 
+## 管理后台拖拽上传
+
+运行 `node gta/admin-server.js` 后打开 `http://localhost:4867`：
+
+- 在变体的“图片文件名”输入框里填名称，然后把 PNG/JPG 拖进下方虚线框（也可以点击选择文件）
+- 名称留空时会弹出输入框，默认使用原文件名
+- 路线图区域同样支持拖拽，会自动按路线图尺寸生成 WebP
+
+服务端会自动把原图保存到 `gta-originals/<版本>/`，并调用本脚本生成大图和缩略图。
+需要本机可用 `python` + Pillow；也可以用环境变量 `PYTHON` 指定解释器。
+
 > 注意：请先确认原图已备份到网盘，再考虑使用 `--delete-originals`。
