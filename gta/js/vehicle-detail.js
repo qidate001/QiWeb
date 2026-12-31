@@ -61,7 +61,7 @@ class VehicleDetail {
             console.log('找到车辆:', this.vehicle.name);
 
             this.renderDetail();
-            this.loadSimilarVehicles();
+            this.setupSimilarLazyLoad();
 
             const vc = this.config.versions[this.version];
             document.title = `${vc ? vc.title : '稀有载具'}：${this.vehicle.name}`;
@@ -158,11 +158,12 @@ class VehicleDetail {
                 <div class="route-section">
                     <h3>🗺️ 获取路线图</h3>
                     <img 
-                        data-src="data/${this.version}/images/${vehicle.routeImage}" 
+                        data-base="data/${this.version}/images/${vehicle.routeImage}" 
+                        data-mode="full"
                         alt="${vehicle.name}获取路线" 
                         class="route-image lazy-image"
                         loading="lazy"
-                        onerror="this.style.display='none'; console.error('无法加载图片:', this.dataset.src)"
+                        decoding="async"
                     >
                 </div>
             ` : ''}
@@ -224,11 +225,12 @@ class VehicleDetail {
             <div class="variant-card">
                 <div class="variant-image">
                     <img 
-                        data-src="data/${this.version}/images/${variant.image}" 
+                        data-base="data/${this.version}/images/${variant.image}" 
+                        data-mode="full"
                         alt="${this.vehicle.name} - ${variant.name}" 
                         class="lazy-image"
                         loading="lazy"
-                        onerror="this.style.display='none'; console.error('无法加载变体图片:', this.dataset.src)"
+                        decoding="async"
                     >
                     <div class="variant-name">${variant.name}</div>
                 </div>
@@ -304,7 +306,35 @@ class VehicleDetail {
         `;
     }
 
-    async loadSimilarVehicles() {
+  // 相关推荐在页面底部，滚到附近才去请求 index.json（约 60KB）。
+  setupSimilarLazyLoad() {
+    const section = document.getElementById('similar-vehicles');
+    if (!section) return;
+
+    if (!('IntersectionObserver' in window)) {
+      this.loadSimilarVehicles();
+      return;
+    }
+
+    // #similar-vehicles 初始是 display:none，观察它永远不会触发，
+    // 所以在它后面放一个 1px 的哨兵元素来观察。
+    const sentinel = document.createElement('div');
+    sentinel.id = 'similar-sentinel';
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.height = '1px';
+    section.parentNode.insertBefore(sentinel, section.nextSibling);
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      sentinel.remove();
+      this.loadSimilarVehicles();
+    }, { rootMargin: '500px 0px' });
+
+    observer.observe(sentinel);
+  }
+
+  async loadSimilarVehicles() {
         if (!this.vehicle) return;
 
         try {
@@ -327,11 +357,12 @@ class VehicleDetail {
             container.innerHTML = similar.map(vehicle => `
                 <div class="similar-card">
                     <img 
-                        data-src="${vehicle.coverImage ? `data/${this.version}/images/${vehicle.coverImage}` : 'images/placeholder.jpg'}" 
+                        data-base="${vehicle.coverImage ? `data/${this.version}/images/${vehicle.coverImage}` : 'images/placeholder.jpg'}" 
+                        data-mode="thumb"
                         alt="${vehicle.name}" 
                         class="lazy-image"
                         loading="lazy"
-                        onerror="this.style.display='none'"
+                        decoding="async"
                     >
                     <div class="similar-info">
                         <h4>${vehicle.name}</h4>
@@ -432,32 +463,16 @@ class VehicleDetail {
         });
     }
 
-    setupLazyLoading() {
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        if (img.dataset.src) {
-                            img.src = img.dataset.src;
-                            img.classList.remove('lazy-image');
-                        }
-                        observer.unobserve(img);
-                    }
-                });
-            });
-
-            document.querySelectorAll('.lazy-image').forEach(img => {
-                imageObserver.observe(img);
-            });
-        } else {
-            document.querySelectorAll('.lazy-image').forEach(img => {
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                }
-            });
-        }
+  setupLazyLoading() {
+    if (window.LazyImages) {
+      LazyImages.observeAll();
+      return;
     }
+    // 兜底：脚本未加载时至少把原图显示出来
+    document.querySelectorAll('img.lazy-image[data-base]').forEach(img => {
+      img.src = img.dataset.base;
+    });
+  }
 
     syntaxHighlight(json) {
         if (typeof json != 'string') {

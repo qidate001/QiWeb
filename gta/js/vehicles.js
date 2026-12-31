@@ -12,6 +12,7 @@ class VehicleManager {
     this.categories = new Set(['所有分类']);
     this.version = this.getVersion();
     this.config = null;
+    this.searchTimer = null;
     console.log('当前版本:', this.version);
   }
 
@@ -132,13 +133,15 @@ class VehicleManager {
         this.searchTerm = searchParam.toLowerCase();
       }
 
-      searchInput.addEventListener('input', (e) => {
-        console.log('搜索输入:', e.target.value);
-        this.searchTerm = e.target.value.trim().toLowerCase();
-        this.currentPage = 1;
-        this.render();
-        this.updateResultCount();
-        this.updateURL();
+      searchInput.addEventListener('input', () => {
+        clearTimeout(this.searchTimer);
+        this.searchTimer = setTimeout(() => {
+          this.searchTerm = searchInput.value.trim().toLowerCase();
+          this.currentPage = 1;
+          this.render();
+          this.updateResultCount();
+          this.updateURL();
+        }, 180);
       });
     } else {
       console.error('未找到 #search-input 元素');
@@ -172,7 +175,8 @@ class VehicleManager {
       url.searchParams.delete('search');
     }
     url.searchParams.set('version', this.version);
-    window.history.pushState({}, '', url);
+    // 搜索/筛选只是视图状态，用 replaceState 避免每敲一个字就多一条历史记录。
+    window.history.replaceState({}, '', url);
   }
 
   filterVehicles() {
@@ -223,18 +227,19 @@ class VehicleManager {
     div.className = 'vehicle-card';
     div.dataset.id = vehicle.id;
 
-    const imagePath = vehicle.coverImage 
+    const imageBase = vehicle.coverImage 
       ? `data/${this.version}/images/${vehicle.coverImage}` 
       : 'images/placeholder.jpg';
 
     div.innerHTML = `
       <div class="card-image">
         <img 
-          data-src="${imagePath}" 
+          data-base="${imageBase}" 
+          data-mode="thumb"
           alt="${vehicle.name}" 
           class="lazy-image"
           loading="lazy"
-          onerror="this.style.display='none'"
+          decoding="async"
         >
         <div class="card-category">${vehicle.category}</div>
         <div class="card-difficulty">${vehicle.difficulty}</div>
@@ -360,30 +365,14 @@ class VehicleManager {
   }
 
   setupLazyLoading() {
-    if ('IntersectionObserver' in window) {
-      const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const img = entry.target;
-            if (img.dataset.src) {
-              img.src = img.dataset.src;
-              img.classList.remove('lazy-image');
-            }
-            observer.unobserve(img);
-          }
-        });
-      });
-
-      document.querySelectorAll('.lazy-image').forEach(img => {
-        imageObserver.observe(img);
-      });
-    } else {
-      document.querySelectorAll('.lazy-image').forEach(img => {
-        if (img.dataset.src) {
-          img.src = img.dataset.src;
-        }
-      });
+    if (window.LazyImages) {
+      LazyImages.observeAll();
+      return;
     }
+    // 兜底：脚本未加载时至少把原图显示出来
+    document.querySelectorAll('img.lazy-image[data-base]').forEach(img => {
+      img.src = img.dataset.base;
+    });
   }
 
   showError(message) {

@@ -1482,3 +1482,30 @@ body.light-theme .highlight-link:hover {
         text-align: left;
     }
 }
+
+/* ===== 懒加载图片：占位、避免 alt 文字闪现、加载淡入 ===== */
+img.lazy-image {
+    background: var(--bg-card-secondary);
+}
+
+img.lazy-image:not(.is-loaded) {
+    color: transparent;
+}
+
+img.lazy-image.is-loaded {
+    animation: lazy-image-fade 0.3s ease both;
+}
+
+img.lazy-image.is-error {
+    display: none;
+}
+
+@keyframes lazy-image-fade {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
