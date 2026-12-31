@@ -1,0 +1,164 @@
+{
+  "id": "哑剧-改车王",
+  "name": "哑剧",
+  "category": "改车王系列",
+  "difficulty": "★★☆☆☆",
+  "description": "请填写描述",
+  "bilibiliVideo": "",
+  "routeImage": "",
+  "update_date": "2026-12-31",
+  "variants": [
+    {
+      "name": "蓝色款",
+      "image": "改车王_哑剧_1.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "特殊蓝色",
+          "isRare": true
+        },
+        {
+          "label": "副色调",
+          "value": "特殊绿色",
+          "isRare": true
+        },
+        {
+          "label": "轮胎色",
+          "value": "磨损亮橙色",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "青柠色",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "入库情况": "直接入库",
+        "获取难度": "★★★★☆",
+        "收藏价值": "★★★★☆",
+        "车友会": "完全继承"
+      },
+      "explosion_data": [
+        3863274624,
+        "哑剧 蓝色款",
+        {
+          "priColor": 140,
+          "secColor": 139,
+          "pearlColor": 55,
+          "wheelColor": 124,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 5,
+          "lowGripTyres": 0,
+          "plateIndex": 3,
+          "plate": "46RYE608",
+          "mods": {
+            "0": 4,
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 4,
+            "6": 2,
+            "8": 1,
+            "10": 1,
+            "15": 0,
+            "22": 0,
+            "23": 17
+          },
+          "extras": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "黑橙款",
+      "image": "改车王_哑剧_2.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "深钢色",
+          "isRare": false
+        },
+        {
+          "label": "副色调",
+          "value": "深钢色",
+          "isRare": false
+        },
+        {
+          "label": "轮胎色",
+          "value": "特殊蓝色",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "橙色",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "入库情况": "直接入库",
+        "获取难度": "★★★★☆",
+        "收藏价值": "★☆☆☆☆",
+        "车友会": "完全继承"
+      },
+      "explosion_data": [
+        3863274624,
+        "哑剧 黑橙款",
+        {
+          "priColor": 3,
+          "secColor": 3,
+          "pearlColor": 41,
+          "wheelColor": 140,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 5,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "21EHU861",
+          "mods": {
+            "0": 2,
+            "1": 3,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "5": 0,
+            "6": 1,
+            "8": 1,
+            "10": 3,
+            "15": 0,
+            "22": 0,
+            "23": 8
+          },
+          "extras": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          }
+        }
+      ]
+    }
+  ],
+  "methods": []
+}

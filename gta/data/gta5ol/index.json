@@ -242,18 +242,7 @@
     "variantsCount": 2
   },
   {
-    "id": "街车系列-绝品卫士-i143",
-    "name": "街车系列 绝品卫士",
-    "category": "街车系列",
-    "difficulty": "★☆☆☆☆",
-    "description": "大街上经常能看见的",
-    "update_date": "2026-07-30",
-    "bilibiliVideo": "",
-    "coverImage": "街车_绝品卫士_白红.png",
-    "variantsCount": 1
-  },
-  {
-    "id": "军刀涡轮-t9wl",
+    "id": "军刀涡轮-改车王",
     "name": "军刀涡轮",
     "category": "改车王系列",
     "difficulty": "★★☆☆☆",
@@ -264,14 +253,36 @@
     "variantsCount": 2
   },
   {
-    "id": "改车王-守护星",
+    "id": "守护星-改车王",
     "name": "守护星",
     "category": "改车王系列",
     "difficulty": "★★☆☆☆",
     "description": "特点出乎意料的守护星",
     "update_date": "2026-07-30",
     "bilibiliVideo": "",
-    "coverImage": "改车王守护星.png",
+    "coverImage": "改车王_守护星.png",
+    "variantsCount": 1
+  },
+  {
+    "id": "哑剧-改车王",
+    "name": "哑剧",
+    "category": "改车王系列",
+    "difficulty": "★★☆☆☆",
+    "description": "请填写描述",
+    "update_date": "2026-12-31",
+    "bilibiliVideo": "",
+    "coverImage": "改车王_哑剧_1.png",
+    "variantsCount": 2
+  },
+  {
+    "id": "街车系列-绝品卫士",
+    "name": "街车系列 绝品卫士",
+    "category": "街车系列",
+    "difficulty": "★☆☆☆☆",
+    "description": "大街上经常能看见的",
+    "update_date": "2026-07-30",
+    "bilibiliVideo": "",
+    "coverImage": "街车_绝品卫士_白红.png",
     "variantsCount": 1
   },
   {

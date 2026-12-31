@@ -1,5 +1,5 @@
 {
-  "id": "改车王-守护星",
+  "id": "守护星-改车王",
   "name": "守护星",
   "category": "改车王系列",
   "difficulty": "★★☆☆☆",
@@ -10,7 +10,7 @@
   "variants": [
     {
       "name": "默认款",
-      "image": "改车王守护星.png",
+      "image": "改车王_守护星.png",
       "specs": [
         {
           "label": "主色调",
