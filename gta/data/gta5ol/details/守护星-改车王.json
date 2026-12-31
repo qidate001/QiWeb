@@ -3,14 +3,14 @@
   "name": "守护星",
   "category": "改车王系列",
   "difficulty": "★★☆☆☆",
-  "description": "特点出乎意料的守护星",
+  "description": "有黄绿款就够了，绿蓝款的没有稀有点，但按定义 确实属于NPC改装车",
   "bilibiliVideo": "",
   "routeImage": "",
   "update_date": "2026-07-30",
   "variants": [
     {
-      "name": "默认款",
-      "image": "改车王_守护星.png",
+      "name": "黄绿款",
+      "image": "改车王_守护星_1.png",
       "specs": [
         {
           "label": "主色调",
@@ -35,7 +35,7 @@
       ],
       "properties": {
         "入库情况": "复制车 / LSC",
-        "获取难度": "★★★☆☆",
+        "获取难度": "★★★★☆",
         "收藏价值": "★★★☆☆",
         "车友会": "完全继承"
       },
@@ -72,6 +72,74 @@
             "15": 0,
             "22": 0,
             "23": 0
+          },
+          "extras": {}
+        }
+      ]
+    },
+    {
+      "name": "绿蓝款",
+      "image": "改车王_守护星_2.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "海绿色",
+          "isRare": false
+        },
+        {
+          "label": "副色调",
+          "value": "银河蓝",
+          "isRare": false
+        },
+        {
+          "label": "轮胎色",
+          "value": "橄榄绿",
+          "isRare": false
+        },
+        {
+          "label": "珠光",
+          "value": "汽油绿",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "入库情况": "复制车 / LSC",
+        "获取难度": "★★★★☆",
+        "收藏价值": "☆☆☆☆☆",
+        "车友会": "完全继承"
+      },
+      "explosion_data": [
+        1373123368,
+        "守护星（绿蓝款）",
+        {
+          "priColor": 51,
+          "secColor": 61,
+          "pearlColor": 54,
+          "wheelColor": 52,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 5,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "27YRX675",
+          "mods": {
+            "0": 2,
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "7": 0,
+            "8": 0,
+            "15": 0,
+            "22": 0,
+            "23": 15
           },
           "extras": {}
         }

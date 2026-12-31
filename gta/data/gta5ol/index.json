@@ -257,22 +257,33 @@
     "name": "守护星",
     "category": "改车王系列",
     "difficulty": "★★☆☆☆",
-    "description": "特点出乎意料的守护星",
+    "description": "有黄绿款就够了，绿蓝款的没有稀有点，但按定义 确实属于NPC改装车",
     "update_date": "2026-07-30",
     "bilibiliVideo": "",
-    "coverImage": "改车王_守护星.png",
-    "variantsCount": 1
+    "coverImage": "改车王_守护星_1.png",
+    "variantsCount": 2
   },
   {
     "id": "哑剧-改车王",
     "name": "哑剧",
     "category": "改车王系列",
     "difficulty": "★★☆☆☆",
-    "description": "请填写描述",
+    "description": "轮胎都稀有，可惜了，PC线上保存不了轮胎色",
     "update_date": "2026-12-31",
     "bilibiliVideo": "",
     "coverImage": "改车王_哑剧_1.png",
     "variantsCount": 2
+  },
+  {
+    "id": "改车王-极速gt",
+    "name": "极速 GT",
+    "category": "改车王系列",
+    "difficulty": "★★☆☆☆",
+    "description": "价值不高",
+    "update_date": "2026-12-31",
+    "bilibiliVideo": "",
+    "coverImage": "改车王_极速GT.png",
+    "variantsCount": 1
   },
   {
     "id": "街车系列-绝品卫士",

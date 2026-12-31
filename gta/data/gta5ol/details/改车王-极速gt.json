@@ -1,0 +1,81 @@
+{
+  "id": "改车王-极速gt",
+  "name": "极速 GT",
+  "category": "改车王系列",
+  "difficulty": "★★☆☆☆",
+  "description": "价值不高",
+  "bilibiliVideo": "",
+  "routeImage": "",
+  "update_date": "2026-12-31",
+  "variants": [
+    {
+      "name": "默认款",
+      "image": "改车王_极速GT.png",
+      "specs": [
+        {
+          "label": "主色调",
+          "value": "汽油绿",
+          "isRare": false
+        },
+        {
+          "label": "副色调",
+          "value": "优雅红",
+          "isRare": false
+        },
+        {
+          "label": "轮胎色",
+          "value": "汽油绿",
+          "isRare": true
+        },
+        {
+          "label": "珠光",
+          "value": "劲速绿",
+          "isRare": false
+        }
+      ],
+      "properties": {
+        "入库情况": "直接入库",
+        "获取难度": "★★★☆☆",
+        "收藏价值": "★☆☆☆☆",
+        "车友会": "完全继承"
+      },
+      "explosion_data": [
+        2360515092,
+        "疾速µGT",
+        {
+          "priColor": 54,
+          "secColor": 31,
+          "pearlColor": 50,
+          "wheelColor": 54,
+          "dialsColor": 0,
+          "trimColor": 0,
+          "customPriColor": 0,
+          "customSecColor": 0,
+          "tireSmoke": 16777215,
+          "neon": 16711935,
+          "neonState": 0,
+          "livery": -1,
+          "windowTint": -1,
+          "wheelType": 7,
+          "lowGripTyres": 0,
+          "plateIndex": 0,
+          "plate": "43KWY925",
+          "mods": {
+            "0": 0,
+            "4": 0,
+            "5": 0,
+            "7": 0,
+            "15": 0,
+            "22": 0,
+            "23": 18
+          },
+          "extras": {
+            "10": 1,
+            "12": 1
+          }
+        }
+      ]
+    }
+  ],
+  "methods": []
+}

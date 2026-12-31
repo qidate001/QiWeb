@@ -3,7 +3,7 @@
   "name": "哑剧",
   "category": "改车王系列",
   "difficulty": "★★☆☆☆",
-  "description": "请填写描述",
+  "description": "轮胎都稀有，可惜了，PC线上保存不了轮胎色",
   "bilibiliVideo": "",
   "routeImage": "",
   "update_date": "2026-12-31",
@@ -105,7 +105,7 @@
         {
           "label": "珠光",
           "value": "橙色",
-          "isRare": false
+          "isRare": true
         }
       ],
       "properties": {
